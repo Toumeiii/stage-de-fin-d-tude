@@ -1,0 +1,4 @@
+dn: ou=users,dc=beluga-cloud
+objectClass: top
+objectClass: organizationalUnit
+ou: users

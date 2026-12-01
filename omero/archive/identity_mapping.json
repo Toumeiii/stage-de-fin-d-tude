@@ -1,0 +1,15 @@
+{
+        "DATA_TYPE": "expression_identity_mapping#1.0.0",
+        "mappings": [
+                {
+                        "source": "{username}",
+                        "match": "edl@computecanada.ca",
+                        "output": "ubuntu"
+                },
+                {
+                        "source": "{username}",
+                        "match": "gregbo@computecanada.ca",
+                        "output": "ubuntu"
+                }
+        ]
+}
