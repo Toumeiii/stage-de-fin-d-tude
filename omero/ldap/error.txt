@@ -1,0 +1,85 @@
+GlAuth :
+
+Tue, 19 May 2026 09:25:14 -0400 INF Bind request basedn="dc=platforme, dc=default" binddn=user2@exemple.ca src=127.0.0.1:38650
+
+Tue, 19 May 2026 09:25:14 -0400 INF User not found userprincipalname=user2@exemple.ca
+
+--------------------------------
+
+Tue, 19 May 2026 09:35:18 -0400 INF Bind request basedn="dc=platforme, dc=default" binddn=user2@exemple.ca src=127.0.0.1:50448
+
+Tue, 19 May 2026 09:35:18 -0400 INF User not found userprincipalname=user2@exemple.ca
+------------------------------------------------------------
+Tue, 19 May 2026 09:40:41 -0400 INF Bind request basedn="dc=platforme, dc=default" binddn=uid=user2@exemple.ca,dc=platforme,dc=default src=127.0.0.1:36984
+
+Tue, 19 May 2026 09:40:41 -0400 INF BindDN not part of our BaseDN basedn="dc=platforme, dc=default" binddn=uid=user2@exemple.ca,dc=platforme,dc=default and ldap_bind: Invalid credentials (49)
+------------------------
+Tue, 19 May 2026 09:43:47 -0400 INF Bind request basedn="dc=platforme, dc=default" binddn="uid=user2@exemple.ca,dc=platforme, dc=default" src=127.0.0.1:57352
+
+Tue, 19 May 2026 09:43:47 -0400 INF User not found username=user2@exemple.ca
+----------------------------
+ Tue, 19 May 2026 11:27:54 -0400 INF handleSearchRequest error LDAP Result Code 50 "Insufficient Access Rights": Search Error: no capability allowing BindDN uid=user2@exemple.ca,dc=platforme,dc=default to perform search in ou=groups,dc=platforme,dc=default
+--------------------------------------
+# extended LDIF
+#
+# LDAPv3
+# base <ou=groups,dc=platforme,dc=default> with scope subtree
+# filter: (objectClass=posixGroup)
+# requesting: ALL
+#
+# search result
+search: 2
+result: 0 Success
+# numResponses: 1
+--------------------------------------------
+Tue, 19 May 2026 11:52:15 -0400 INF Bind request basedn=dc=platforme,dc=default binddn=uid=user2@exemple.ca,dc=platforme,dc=default src=127.0.0.1:36834
+
+Tue, 19 May 2026 11:52:15 -0400 INF Bind success binddn=uid=user2@exemple.ca,dc=platforme,dc=default src=127.0.0.1:36834
+
+Tue, 19 May 2026 11:52:15 -0400 INF Search request basedn=dc=platforme,dc=default binddn=uid=user2@exemple.ca,dc=platforme,dc=default filter=(objectClass=posixGroup) scope=2 searchbasedn=dc=platforme,dc=default src=127.0.0.1:36834
+
+Tue, 19 May 2026 11:52:15 -0400 INF Search request special case="top-level browse"
+
+Tue, 19 May 2026 11:52:15 -0400 INF Search request special case="posix groups"
+
+Tue, 19 May 2026 11:52:15 -0400 INF AP: Posix Groups Search OK filter=(objectClass=posixGroup)
+-----------------------------------------------------
+# extended LDIF
+#
+# LDAPv3
+# base <dc=platforme,dc=default> with scope subtree
+# filter: (&(objectClass=posixGroup)(ou=Laboratoire_1))
+# requesting: ALL
+#
+# search result
+search: 2
+result: 0 Success
+# numResponses: 1
+------------------------------------
+# extended LDIF
+
+#
+
+# LDAPv3
+
+# base <dc=platforme,dc=default> with scope subtree
+
+# filter: (uid=user2@exemple.ca)
+
+# requesting: ALL
+
+#
+
+
+# search result
+
+search: 2
+
+result: 0 Success
+
+
+# numResponses: 1
+----------------------------------
+Wed, 20 May 2026 11:31:51 -0400 INF Search request basedn=dc=platforme,dc=default binddn= filter=(&(objectClass=person)(cn=user2@exemple.ca)) scope=2 searchbasedn=dc=platforme,dc=default src=127.0.0.1:34924
+
+Wed, 20 May 2026 11:31:51 -0400 INF handleSearchRequest error LDAP Result Code 50 "Insufficient Access Rights": Search Error: Anonymous BindDN not allowed

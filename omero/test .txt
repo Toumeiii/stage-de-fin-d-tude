@@ -1,0 +1,39 @@
+> Request: Allocation de ressources par le service d'accès rapide pour un nouveau
+    > projet
+    > ProjectType: Projet persistant
+    > ProjectNameSuffix: prod
+    > VCPUs: 16
+    > Instances: 1
+    > Volumes: 4
+    > Snapshots: 5
+    > RAM: 16
+    > FloatingIPs: 1
+    > Storage: 10000
+    > ExplainNeed: Le projet vise a héberge un serveur OMERO (Open Microscopy
+    > Environment Remote Objects), qui servira de plateforme institutionnelle de gestion
+    > et de partage d'images scientifiques au service des chercheurs de l'UQAM. Ce
+    > système doit être disponible en tout temps, accessible via le serveur web d'OMERO,
+    > son application ainsi que depuis ImageJ, et conserver des données persistantes
+    > (images scientifiques et métadonnées). Le service Cloud de l’Alliance permet
+    > d’héberger cette application de manière stable, maintenable et sécurisée, sans
+    > dépendre d’un serveur local ou institutionnel.
+    > ExplainWhyCloud: Le projet ne nécessite pas de calcul parallèle ni de tâches par
+    > lots à haute performance. Il s'agit d'un service de gestion et partage d'images
+    > scientifiques pour les chercheurs de l'UQAM. Le projet nécessite un stockage de
+    > données persistantes disponibles en tout temps pour les chercheurs (24h/24 et 7
+    > j/7).
+    > ExplainEfficiency: Les ressources infonuagiques seront utilisées pour déployer un
+    > serveur OMERO (Open Microscopy Environment Remote Objects), qui servira de
+    > plateforme institutionnelle de gestion et de partage d'images scientifiques au
+    > service des chercheurs de l'UQAM. Le déploiement sera optimisé afin de minimiser
+    > l'empreinte sur les ressources partagées : une seule instance VM persistante (16
+    > vCPU, 16 Go RAM) centralisera l'ensemble des services (OMERO.server, PostgreSQL,
+    > OMERO.web), évitant ainsi la multiplication des machines virtuelles. Le stockage
+    > des données d'imagerie en microscopie reposera sur un volume persistant dédié,
+    > dimensionné selon les besoins réels des équipes de recherche. Des politiques de
+    > rétention seront mises en place pour les sauvegardes afin d'éviter l'accumulation
+    > de données redondantes. L'accès sera exclusivement sécurisé (HTTPS, SSH restreint
+    > aux IPs institutionnelles), conformément aux exigences du service informatique de
+    > l'UQAM. Ce modèle consolidé — un serveur unique, un volume de données dimensionné
+    > à la demande — maximise l'efficacité des ressources allouées tout en répondant aux
+    > besoins concrets des groupes de recherche.
